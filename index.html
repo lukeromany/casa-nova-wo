@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Casa Nova WO</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d3fb5"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1430);--ink:light-dark(#101a3c,#eef2ff);--mut:light-dark(#54608a,#a9b5dd);--line:light-dark(#d5dcf2,#2b386b);--card:light-dark(#fff,#141f47);--pic:light-dark(#edf1fd,#1c2958);--blue:light-dark(#1d3fb5,#93abff);--band:#1d3fb5;--sun:#ffc93c;--red:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}[hidden]{display:none!important}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.b{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
+.b.p{background:var(--sun);border-color:var(--sun);color:#101a3c}.b:hover{filter:brightness(.96)}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;position:relative;overflow:hidden}
+header .t{position:absolute;inset:0;width:100%;height:100%;opacity:.2}
+header .w{position:relative;padding-block:24px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.tot{display:flex;flex-wrap:wrap;gap:8px 28px}.tot div{font-size:14px}.tot b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.act{display:flex;gap:8px;flex-wrap:wrap}.act .b:not(.p){background:transparent;border-color:#ffffff80}
+</style>
+<header><svg class="t" aria-hidden="true"><defs><pattern id="az" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="2"><path d="M0 0h56v56H0zM28 6Q34 22 50 28 34 34 28 50 22 34 6 28 22 22 28 6z"/><circle cx="28" cy="28" r="5"/><path d="M0 14A14 14 0 0 0 14 0M42 0a14 14 0 0 0 14 14M56 42a14 14 0 0 0-14 14M14 56A14 14 0 0 0 0 42"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#az)"/></svg>
+<div class="w"><div><h1>Casa Nova WO</h1><div class="tot" id="tot" style="margin-top:16px"></div></div>
+<div class="act"><button class="b p" id="add">Adicionar item</button><button class="b" id="inst" hidden></button><button class="b" id="pdf">Gerar PDF</button><button class="b" id="tel" hidden></button><button class="b" id="conta">Conta</button><span id="af" hidden></span></div></div></header>
+<div id="faixa" hidden><div class="w"><span id="fx"></span><button class="b p" id="fe">Entrar com Google</button></div></div>
+<style>
+#faixa{background:var(--pic);border-bottom:1px solid var(--line)}#faixa .w{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.bar{padding-block:16px;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{min-height:44px;border:0;background:none;padding:8px 14px;border-radius:10px;font-weight:600;color:var(--mut)}
+.tabs button[aria-pressed=true]{background:var(--pic);color:var(--blue)}
+.fil{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:8px}
+@media(max-width:1240px){.fil{grid-template-columns:repeat(5,1fr)}.fil>:first-child{grid-column:1/-1}}
+@media(max-width:760px){.fil{grid-template-columns:repeat(2,minmax(0,1fr))}.fil>:first-child{grid-column:1/-1}}
+#info{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:14px;color:var(--mut)}#info button{border:0;background:none;color:var(--blue);font-weight:600;min-height:44px;padding:0;text-decoration:underline}
+</style>
+<main class="w"><div class="bar"><div class="tabs" id="tabs"></div>
+<div class="fil"><input id="q" type="search" placeholder="Buscar item, marca ou modelo" aria-label="Buscar">
+<select id="ord" aria-label="Ordenar"><option value="cat">Por categoria</option><option value="bar">Mais barato</option><option value="car">Mais caro</option><option value="az">De A a Z</option></select>
+<select id="marca" aria-label="Marca"></select><select id="cat" aria-label="Categoria"></select><select id="loja" aria-label="Loja"></select><select id="pri" aria-label="Prioridade"></select></div></div>
+<div id="info" aria-live="polite">Abrindo sua lista...</div>
+<style>
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;padding-bottom:80px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/3;background:var(--pic);border:0;padding:0;width:100%;display:grid;place-items:center;color:var(--blue)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.ph svg{width:84px;height:84px;margin-bottom:26px}.ph span{position:absolute;inset:auto 8px 8px;font-size:14px;font-weight:600;line-height:1.3}
+.ph.sel{box-shadow:inset 0 0 0 4px var(--sun)}
+.c{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}h3{font-size:17px;line-height:1.25}
+.c small{font-size:14px;color:var(--mut);line-height:1.4}.pr{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.pr i{font:500 14px Figtree,sans-serif;color:var(--mut)}
+.x{margin-top:auto;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
+.x button,.x a{border:0;background:none;padding:0;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;color:var(--blue);text-decoration:none}.x .r{color:var(--red)}
+.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;font-size:15px}.ck input{width:20px;height:20px;accent-color:var(--band)}
+.ok .ph{opacity:.55}.ok h3{text-decoration:line-through}
+@media(max-width:560px){#g{gap:12px}article{display:grid;grid-template-columns:104px 1fr}.ph{aspect-ratio:auto;height:100%;min-height:120px}.ph svg{width:44px;height:44px;margin-bottom:44px}.ph span{font-size:13px;inset:auto 6px 10px}.ph img{object-position:50% 14px;padding:0 6px}.pr{font-size:20px}header .w{padding-block:18px}h1{font-size:30px}.tot b{font-size:19px}}
+.no{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--mut)}
+</style>
+<div id="g"></div></main>
+<style>
+dialog{width:min(620px,calc(100vw - 24px));max-height:92vh;border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:22px}dialog::backdrop{background:#060b20b0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}form label{font-weight:600;font-size:15px}form .f{grid-column:1/-1}form .f.act{justify-content:end}
+@media(max-width:460px){form{grid-template-columns:1fr}}
+#dp{display:flex;gap:14px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:110px}#dp img{width:110px;height:90px;object-fit:contain;background:#fff;border-radius:8px}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#101a3c;color:#fff;border-radius:12px;padding:10px 18px;display:flex;gap:16px;align-items:center;z-index:9;border:1px solid #ffffff40}#toast button{border:0;background:none;color:var(--sun);font-weight:700;min-height:44px}
+</style>
+<dialog id="d" aria-labelledby="dt"><h2 id="dt"></h2><form id="f">
+<label class="f">O que é<input id="i-item" required maxlength="80" placeholder="Ventilador"></label>
+<label>Marca<input id="i-marca" maxlength="40" list="lm"></label><label>Modelo<input id="i-modelo" maxlength="140"></label>
+<label>Preço (R$)<input id="i-preco" inputmode="decimal" required placeholder="1.299,90"></label><label>Quantidade<input id="i-qtd" type="number" min="1" max="99" value="1" required></label>
+<label>Loja<input id="i-loja" maxlength="40" list="ll"></label><label>Categoria<select id="i-cat"></select></label>
+<label>Prioridade<select id="i-pri"></select></label><label>Onde guardar<select id="i-est"><option value="lista">Na minha lista</option><option value="opcao">Só como opção</option></select></label>
+<label class="f">Link do anúncio<input id="i-link" type="url" placeholder="https://"></label>
+<label class="f">Observação<input id="i-obs" maxlength="200"></label>
+<div class="f" id="dp"><div id="dv"></div><div><b>Foto do anúncio</b><br>Copie a imagem na loja e aperte Ctrl+V aqui, ou arraste.<br><label class="b" style="display:inline-block;margin-top:6px">Escolher arquivo<input type="file" id="i-foto" accept="image/*" style="position:absolute;opacity:0;width:1px"></label></div></div>
+<p class="f" id="err" role="alert" style="color:var(--red)" hidden></p>
+<div class="f act"><button type="button" class="b" id="can">Cancelar</button><button class="b p" id="sv">Salvar</button></div></form></dialog>
+<dialog id="dc" aria-labelledby="tc"><h2 id="tc">Sua conta</h2><p id="ce" style="margin-top:8px"></p>
+<div style="display:grid;gap:8px;margin-top:14px"><button class="b p" id="c-e">Entrar com Google</button><label class="b" style="text-align:center">Trazer a lista do computador<input type="file" id="c-i" accept=".json,application/json" style="position:absolute;opacity:0;width:1px"></label><button class="b" id="c-s">Sair e apagar deste aparelho</button><button class="b" id="c-f">Fechar</button></div><p id="cm" role="status" style="margin-top:10px"></p></dialog>
+<div id="rel"></div><dialog id="dpdf" aria-labelledby="tp"><h2 id="tp">Gerar PDF da lista</h2><p style="margin-top:8px">Na janela de impressão, escolha "Salvar como PDF". Sai com um resumo na primeira página e depois três partes: já comprados, comprar agora e itens futuros, cada uma com o seu total.</p>
+<label class="ck"><input type="checkbox" id="p-f" checked>Mostrar as fotos</label><label class="ck"><input type="checkbox" id="p-o">Incluir as outras opções no final</label>
+<p id="p-m" role="status" style="min-height:24px"></p><div class="act" style="justify-content:end"><button class="b" id="p-c">Fechar</button><button class="b p" id="p-g">Gerar PDF</button></div></dialog>
+<dialog id="dtel" aria-labelledby="tq"><h2 id="tq">Usar no telefone</h2><div id="t-a"><p style="margin-top:8px">O telefone abre esta mesma lista e tudo o que você mudar lá aparece aqui. Os dois precisam estar no mesmo Wi-Fi, com este programa aberto.</p><p style="margin-top:8px">Se o Windows perguntar, marque só <b>Redes privadas</b> e clique em <b>Permitir acesso</b>.</p></div>
+<div id="t-q" hidden><p style="margin-top:8px">Abra a câmera do telefone e aponte para o código.</p><div id="qr" style="background:#fff;border-radius:12px;padding:14px;margin:12px auto;width:min(300px,100%)"></div><p>Não mostre o código para quem não deve mexer na lista. Não abriu? Confira se o telefone está no mesmo Wi-Fi e se o Windows permitiu o acesso.</p></div>
+<p id="t-e" role="alert" style="color:var(--red)"></p><div class="act" style="justify-content:end;margin-top:12px"><button class="b" id="t-d" hidden>Desconectar telefones</button><button class="b" id="t-c">Fechar</button><button class="b p" id="t-g">Mostrar QR Code</button></div></dialog>
+<style>#rel{display:none}@media print{@page{size:A4;margin:13mm}:root{color-scheme:light!important}body{background:#fff;color:#101a3c;font-size:10pt}body>*:not(#rel){display:none!important}#rel{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}#rel .capa{background:#1d3fb5;color:#fff;border-radius:12px;padding:22px 26px;margin-bottom:20px}#rel .tt{font-size:28pt;font-weight:700}#rel h2{font-size:16pt;margin:20px 0 6px;break-after:avoid}#rel .pg{break-before:page;margin-top:0}#rel table{width:100%;border-collapse:collapse}#rel td,#rel th{border-bottom:1px solid #d5dcf2;padding:6px;text-align:left}#rel tr{break-inside:avoid}#rel .n{text-align:right;white-space:nowrap}#rel td a{white-space:nowrap}#rel .fo{width:56px}#rel .fo img{width:46px;height:46px;object-fit:contain;display:block}#rel .so td{font-weight:700;font-size:12pt;border-top:2px solid #1d3fb5}#rel a{color:#1d3fb5}}</style>
+<datalist id="lm"></datalist><datalist id="ll"></datalist>
+<input type="file" id="qf" accept="image/*" hidden aria-label="Foto do item">
+<div id="toast" role="status" hidden></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script><script src="config.js"></script><script src="store.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CATS=['Itens principais','Móveis','Cozinha','Utilitários e limpeza','Cama','Banho'],PRI=['Necessário agora','Pode esperar','Ver na loja'];
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const TABS=[['lista','Para comprar'],['opcao','Outras opções'],['ok','Comprados']];
+const V={tab:'lista',q:'',ord:'cat',marca:'',cat:'',loja:'',pri:''};
+try{Object.assign(V,JSON.parse(localStorage.getItem('casa-filtros')||'{}'),{q:''})}catch{}
+let L=[],db,as,sel=null,edit=null,blob=null,tt,loaded=false,noDb=false;
+const P={
+gel:'<rect x="22" y="6" width="36" height="68" rx="5"/><path d="M22 30h36M29 16v8M29 37v14"/>',lav:'<rect x="14" y="8" width="52" height="64" rx="5"/><path d="M14 22h52M22 15h8"/><circle cx="40" cy="46" r="16"/><path d="M27 48q7-6 13 0t13 0"/>',
+fog:'<rect x="14" y="16" width="52" height="56" rx="4"/><path d="M14 30h52M22 10h12M46 10h12M28 10v6M52 10v6"/><rect x="22" y="38" width="36" height="24" rx="3"/><path d="M24 23h.1M35 23h.1M46 23h.1M57 23h.1"/>',
+cam:'<path d="M8 64V18M72 64V40H8M8 54h64"/><path d="M14 40v-8q0-4 4-4h12q4 0 4 4v8"/>',pia:'<path d="M6 40h68v8H6zM18 48l4 20h36l4-20M40 40V20q0-8 8-8t8 8v2M30 32h20"/>',
+gua:'<rect x="14" y="6" width="52" height="66" rx="3"/><path d="M40 6v50M14 56h52M35 28v8M45 28v8M34 64h12"/>',mes:'<path d="M8 32h64M16 32v38M64 32v38M28 70V50h24v20M28 50V38M52 50V38"/>',
+sof:'<path d="M16 38V26q0-8 8-8h32q8 0 8 8v12M8 40q0-6 6-6t6 6v8h40v-8q0-6 6-6t6 6v20H8zM14 60v8M66 60v8"/>',pan:'<path d="M14 34h52v24q0 8-8 8H22q-8 0-8-8zM6 40h8M66 40h8M18 34q4-14 22-14t22 14M40 20v-6"/>',
+ele:'<path d="M26 10h30l-5 36H31zM28 46h26l4 24H24zM54 18h8v16h-9M41 58h.1"/>',fer:'<path d="M8 58h62V40q-2-14-18-14H30M8 58q2-22 30-22h32M30 26h20"/>',
+lim:'<path d="M20 22h40l-4 50H24zM14 22h52M32 22v-8h16v8M33 34l1 26M47 34l-1 26"/>',lem:'<rect x="10" y="20" width="60" height="14" rx="7"/><rect x="10" y="34" width="60" height="14" rx="7"/><rect x="10" y="48" width="60" height="14" rx="7"/>',cas:'<path d="M10 38 40 12l30 26M18 32v38h44V32M34 70V50h12v20"/>'};
+const K=[[/geladeira|refrig|freezer/i,'gel'],[/lava|lavar/i,'lav'],[/fog[aã]o|micro|forno|cooktop/i,'fog'],[/^cama/i,'cam'],[/pia/i,'pia'],[/guarda-roupa|arm[aá]rio|c[oô]moda/i,'gua'],[/mesa|t[aá]bua de passar|varal/i,'mes'],[/sof[aá]/i,'sof'],[/panela|jantar/i,'pan'],[/liquid|fryer|cafet|aspira/i,'ele'],[/ferro/i,'fer'],[/lixeira/i,'lim'],[/len[cç]ol|toalha|edredom|travesseiro|tapete/i,'lem']];
+const ico=t=>`<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[(K.find(k=>k[0].test(t))||[0,'cas'])[1]]}</svg>`;
+const img=f=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f||'')?f:/^https:\/\//.test(f||'')?f:/^[\w.-]+$/.test(f||'')?'/_blob/'+f:'';
+const okImg=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>40);i.onerror=()=>r(false);i.src=u;setTimeout(()=>r(false),12000)});
+const urlDe=dt=>{const t=dt?.getData('text/html')||'',s=t&&new DOMParser().parseFromString(t,'text/html').querySelector('img')?.src,p=(dt?.getData('text/uri-list')||dt?.getData('text/plain')||'').trim().split(/\s/)[0];return[s,p].find(u=>/^https:\/\//.test(u||''))||''};
+async function photoUrl(id,u){toast('Conferindo a foto...');if(!await okImg(u))return toast('Esse endereço não é de uma imagem. Na loja, clique com o botão direito na foto e escolha Copiar imagem.');sel=null;if(await up(id,{foto:u,fotoDe:''}))toast('Foto salva.')}
+const inTab=(x,t)=>t==='ok'?!!x.comprado:!x.comprado&&(x.estado==='opcao')===(t==='opcao');
+const tl=x=>(+x.preco||0)*(+x.qtd||1);
+function toast(m,b,fn){clearTimeout(tt);const t=$('toast');t.textContent=m;if(b){const k=document.createElement('button');k.textContent=b;k.onclick=()=>{t.hidden=true;fn()};t.append(k)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,b?9000:5000)}
+const fail=e=>{console.error(e);toast('Não consegui salvar. Tente de novo.')};
+const ref=id=>db.doc('itens/'+id);
+async function up(id,o){if(!db)return toast('Ainda não dá para salvar. Feche e abra o programa de novo.');try{await ref(id).update(o);return true}catch(e){fail(e)}}
+function opts(id,all,vals){const e=$(id);if(V[id]&&!vals.includes(V[id])&&loaded)V[id]='';e.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');e.value=V[id]}
+const uniq=k=>[...new Set(L.map(x=>x[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+function draw(){
+ const fk=document.activeElement?.dataset?.k;
+ const mine=L.filter(x=>x.estado!=='opcao'||x.comprado),s=a=>a.reduce((n,x)=>n+tl(x),0),falta=mine.filter(x=>!x.comprado);
+ $('tot').innerHTML=[['Falta comprar',s(falta)],['Necessário agora',s(falta.filter(x=>x.prioridade===PRI[0]))],['Já comprado',s(mine.filter(x=>x.comprado))]].map(([a,b])=>`<div>${a}<b>${loaded?brl(b):'...'}</b></div>`).join('');
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button data-k="t-${k}" data-t="${k}" aria-pressed="${V.tab===k}">${n} (${L.filter(x=>inTab(x,k)).length})</button>`).join('');
+ opts('marca','Marca',uniq('marca'));opts('loja','Loja',uniq('loja'));opts('cat','Categoria',CATS);opts('pri','Prioridade',PRI);$('ord').value=V.ord;
+ $('lm').innerHTML=uniq('marca').map(v=>`<option value="${esc(v)}">`).join('');$('ll').innerHTML=uniq('loja').map(v=>`<option value="${esc(v)}">`).join('');
+ try{localStorage.setItem('casa-filtros',JSON.stringify(V))}catch{}
+ if(!loaded){if(noDb)$('info').textContent='Não consegui abrir a lista. Feche esta janela e abra o programa de novo.';return}
+ const n=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=n(V.q);
+ const R=L.filter(x=>inTab(x,V.tab)&&(!V.marca||x.marca===V.marca)&&(!V.cat||x.categoria===V.cat)&&(!V.loja||x.loja===V.loja)&&(!V.pri||x.prioridade===V.pri)&&(!q||n([x.item,x.marca,x.modelo,x.loja].join(' ')).includes(q)));
+ const az=(a,b)=>String(a.item).localeCompare(String(b.item),'pt');
+ R.sort({bar:(a,b)=>a.preco-b.preco||az(a,b),car:(a,b)=>b.preco-a.preco||az(a,b),az,cat:(a,b)=>CATS.indexOf(a.categoria)-CATS.indexOf(b.categoria)||(a.ordem??1e6)-(b.ordem??1e6)||az(a,b)}[V.ord]);
+ const flt=V.q||V.marca||V.cat||V.loja||V.pri,sf=R.filter(x=>!img(x.foto)).length;
+ $('info').innerHTML=`<span>${R.length} ${R.length===1?'item':'itens'}${V.tab==='opcao'?', fora do total':', '+brl(s(R))}</span>${sf?`<span>${sf} sem foto</span>`:''}${flt?'<button id="lf">Limpar filtros</button>':''}`;
+ if(!L.length&&!Casa.logado()){$('g').innerHTML='<div class="no"><h2 style="color:var(--ink)">Sua lista fica no seu Google Drive</h2><p style="margin:8px auto 18px;max-width:46ch">Entre com a sua conta para ver e editar de qualquer lugar. O aplicativo só enxerga o arquivo que ele mesmo cria.</p><button class="b p" id="ini">Entrar com Google</button></div>';$('info').textContent='';return}
+ $('g').innerHTML=R.map(x=>{const id=esc(x.id),u=img(x.foto),on=sel===x.id,lk=/^https:\/\//.test(x.link||'');return `<article class="${x.comprado?'ok':''}" data-id="${id}"><button class="ph${on?' sel':''}" data-a="foto" data-k="f-${id}" aria-label="Foto de ${esc(x.item)}">${ico(x.item)}<span>${on?'Agora aperte Ctrl+V. Clique de novo para escolher um arquivo.':'Colocar foto do anúncio'}</span>${u&&!on?`<img src="${esc(u)}" alt="${esc(x.item)}" loading="lazy" onerror="this.remove()">`:''}</button>
+<div class="c"><h3>${esc(x.item)}</h3><small>${esc([x.marca,x.modelo].filter(Boolean).join(' '))}</small><div class="pr">${brl(x.preco)} ${x.qtd>1?`<i>x ${+x.qtd} = ${brl(tl(x))}</i>`:''}</div><small>${esc([x.loja,x.prioridade].filter(Boolean).join(', '))}${x.visto?'<br>Preço: '+esc(x.visto):''}${x.obs?'<br>'+esc(x.obs):''}${x.foto&&x.fotoDe?'<br>'+esc(x.fotoDe):''}</small>
+<div class="x">${V.tab==='opcao'?`<button data-a="usar" data-k="u-${id}">Pôr na lista</button>`:`<label class="ck"><input type="checkbox" data-a="ok" data-k="c-${id}" id="c-${id}" ${x.comprado?'checked':''}>Comprado</label>`}${lk?`<a href="${esc(x.link)}" target="_blank" rel="noopener" data-k="l-${id}">Ver anúncio</a>`:''}<button data-a="ed" data-k="e-${id}">Editar</button><button class="r" data-a="rm" data-k="r-${id}">Remover</button></div></div></article>`}).join('')||`<p class="no">${flt?'Nada com esses filtros.':V.tab==='ok'?'Nada comprado ainda. Marque "Comprado" em um item e ele vem para cá.':'Lista vazia. Toque em Adicionar item.'}</p>`;
+ if(fk)document.querySelector(`[data-k="${CSS.escape(fk)}"]`)?.focus({preventScroll:true});
+}
+// fotos
+async function small(b){const m=await createImageBitmap(b),k=Math.min(1,560/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(o=>o?r(o):j(Error('img')),'image/jpeg',.72))}
+async function send(b){const s=await small(b);return new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(s)})}
+async function photo(id,b){toast('Salvando a foto...');try{const f=await send(b);sel=null;if(await up(id,{foto:f,fotoDe:''}))toast('Foto salva.')}catch(e){console.error(e);toast(as?'Não consegui ler essa imagem. Tente salvar no computador e escolher o arquivo.':'Só quem pode editar o aplicativo coloca fotos.')}}
+const pick=dt=>[...(dt?.files||[])].find(f=>f.type.startsWith('image/'));
+function setBlob(b){blob=b;const v=$('dv');v.textContent='';const s=b?URL.createObjectURL(b):img(edit?.foto);if(s){const i=new Image();i.src=s;i.alt='Foto do item';v.append(i)}}
+addEventListener('paste',e=>{const f=pick(e.clipboardData),o=$('d').open;if(!f){const u=urlDe(e.clipboardData);if(sel&&!o&&u){e.preventDefault();return photoUrl(sel,u)}if(sel&&!o)toast('Isso não é uma imagem. Na loja, clique com o botão direito na foto e escolha Copiar imagem.');return}e.preventDefault();if(o)setBlob(f);else if(sel)photo(sel,f);else toast('Clique primeiro no lugar da foto do item.')});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();const f=pick(e.dataTransfer),c=e.target.closest?.('article');if(!f&&!$('d').open&&c){const u=urlDe(e.dataTransfer);if(u)return photoUrl(c.dataset.id,u)}if(!f)return toast('Esse arraste não trouxe a imagem. Copie a imagem e use Ctrl+V.');if($('d').open)setBlob(f);else if(c)photo(c.dataset.id,f)});
+$('qf').onchange=e=>{const f=e.target.files[0];if(f&&sel)photo(sel,f);e.target.value=''};
+$('i-foto').onchange=e=>{if(e.target.files[0])setBlob(e.target.files[0])};
+// editar
+const F=['item','marca','modelo','loja','link','obs'];
+const num=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:+s};
+$('i-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('i-pri').innerHTML=PRI.map(c=>`<option>${c}</option>`).join('');
+function open(x){edit=x||null;$('dt').textContent=x?'Editar item':'Adicionar item';F.forEach(k=>$('i-'+k).value=x?.[k]||'');$('i-preco').value=x?(+x.preco).toFixed(2).replace('.',','):'';$('i-qtd').value=x?.qtd||1;$('i-cat').value=x?.categoria||V.cat||CATS[2];$('i-pri').value=x?.prioridade||PRI[0];$('i-est').value=x?.estado||(V.tab==='opcao'?'opcao':'lista');$('i-foto').value='';$('err').hidden=true;setBlob(null);$('d').showModal()}
+const err=m=>{$('err').textContent=m;$('err').hidden=false};
+$('f').onsubmit=async e=>{e.preventDefault();const p=num($('i-preco').value),lk=$('i-link').value.trim();if(!(p>=0))return err('Escreva o preço só com números, como 1.299,90.');if(lk&&!/^https:\/\//.test(lk))return err('O link precisa começar com https://');if(!db)return err('Ainda não dá para salvar. Feche e abra o programa de novo.');
+ const o={preco:p,qtd:Math.max(1,parseInt($('i-qtd').value)||1),categoria:$('i-cat').value,prioridade:$('i-pri').value,estado:$('i-est').value};F.forEach(k=>o[k]=$('i-'+k).value.trim());
+ if(!edit||edit.preco!==p)o.visto=new Date().toLocaleDateString('pt-BR');
+ $('sv').disabled=true;try{let av='';if(blob)try{o.foto=await send(blob);o.fotoDe=''}catch(e){console.error(e);av=' A foto não entrou, tente de novo.'}
+ if(edit)await ref(edit.id).update(o);else await ref('n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({comprado:false,...o});
+ $('d').close();if(!edit&&((V.marca&&V.marca!==o.marca)||(V.cat&&V.cat!==o.categoria)||(V.loja&&V.loja!==o.loja)||(V.pri&&V.pri!==o.prioridade)||V.q)){V.q=V.marca=V.cat=V.loja=V.pri='';$('q').value=''}if(!edit){V.tab=o.estado;draw()}toast('Salvo.'+av)}catch(x){console.error(x);err('Não consegui salvar. Tente de novo.')}$('sv').disabled=false};
+$('can').onclick=()=>$('d').close();$('add').onclick=()=>open();
+$('g').onclick=async e=>{const b=e.target.closest('[data-a]'),x=b&&L.find(i=>i.id===b.closest('article').dataset.id);if(!x)return;const a=b.dataset.a;
+ if(a==='foto'){if(sel===x.id)$('qf').click();else{sel=x.id;draw()}}
+ else if(a==='ed')open(x);
+ else if(a==='usar'){if(await up(x.id,{estado:'lista'}))toast(x.item+' entrou na lista. Se for uma troca, remova o outro.')}
+ else if(a==='rm'){if(!db)return;const{id,...o}=x;try{await ref(id).delete();toast(x.item+' foi removido.','Desfazer',()=>ref(id).set(o).catch(fail))}catch(z){fail(z)}}};
+$('g').onchange=e=>{const b=e.target.closest('[data-a=ok]');if(b)up(b.closest('article').dataset.id,{comprado:b.checked})};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){V.tab=b.dataset.t;sel=null;draw()}};
+// PDF e telefone
+$('pdf').onclick=()=>{$('p-m').textContent='';$('dpdf').showModal()};$('p-c').onclick=()=>$('dpdf').close();
+$('p-g').onclick=async()=>{const PT=[['Já comprados',x=>x.comprado],['Comprar agora',x=>!x.comprado&&x.estado!=='opcao'&&x.prioridade===PRI[0]],['Itens futuros',x=>!x.comprado&&x.estado!=='opcao'&&x.prioridade!==PRI[0]]],s=a=>a.reduce((n,x)=>n+tl(x),0),ft=$('p-f').checked,O=[...L].sort((a,b)=>CATS.indexOf(a.categoria)-CATS.indexOf(b.categoria)||(a.ordem??1e6)-(b.ordem??1e6));
+ const G=PT.map(([n,f])=>[n,O.filter(f)]);const tt=s(G.flatMap(g=>g[1]));if($('p-o').checked)G.push(['Outras opções (fora do total)',O.filter(x=>!x.comprado&&x.estado==='opcao')]);const z=v=>v?brl(v):'-';
+ $('rel').innerHTML=`<div class="capa"><h1>Casa Nova</h1>Lista de compras, ${new Date().toLocaleDateString('pt-BR')}<div class="tt">${brl(tt)}</div>Sem frete, montagem nem instalação</div><h2>Por categoria</h2><table><tr><th>Categoria</th>${PT.map(p=>`<th class="n">${p[0]}</th>`).join('')}<th class="n">Total</th></tr>${CATS.map(c=>{const v=G.slice(0,3).map(g=>s(g[1].filter(x=>x.categoria===c)));const t=v.reduce((a,b)=>a+b,0);return t?`<tr><td>${c}</td>${v.map(x=>`<td class="n">${z(x)}</td>`).join('')}<td class="n"><b>${brl(t)}</b></td></tr>`:''}).join('')}<tr><td><b>Total</b></td>${G.slice(0,3).map(g=>`<td class="n"><b>${z(s(g[1]))}</b></td>`).join('')}<td class="n"><b>${brl(tt)}</b></td></tr></table>`+G.filter(g=>g[1].length).map(([n,a],i)=>`<h2 class="${i?'':'pg'}">${n}</h2><table><thead><tr>${ft?'<th></th>':''}<th>Item</th><th>Loja</th><th class="n">Qtd.</th><th class="n">Preço</th><th class="n">Total</th></tr></thead>${a.map(x=>`<tr>${ft?`<td class="fo">${img(x.foto)?`<img src="${esc(img(x.foto))}" alt="" onerror="this.remove()">`:''}</td>`:''}<td><b>${esc(x.item)}</b><br><small>${esc([x.marca,x.modelo].filter(Boolean).join(' '))}</small></td><td>${/^https:\/\//.test(x.link||'')?`<a href="${esc(x.link)}">${esc(x.loja||'Anúncio')}</a>`:esc(x.loja)}</td><td class="n">${+x.qtd||1}</td><td class="n">${brl(x.preco)}</td><td class="n"><b>${brl(tl(x))}</b></td></tr>`).join('')}<tr class="so"><td colspan="${ft?5:4}">Total</td><td class="n">${brl(s(a))}</td></tr></table>`).join('');
+ $('p-m').textContent='Preparando...';await Promise.race([Promise.all([...$('rel').querySelectorAll('img')].map(i=>i.complete||new Promise(r=>{i.addEventListener('load',r);i.addEventListener('error',r)}))),new Promise(r=>setTimeout(r,8000))]);$('dpdf').close();print()};
+const cel=location.port!=='47832';if(cel)$('tel').hidden=true;
+const pcel=async q=>{$('t-e').textContent='';try{const r=await fetch('/telefone'+q,{method:'POST',headers:{'X-Casa':'1'}});if(!r.ok)throw 0;const j=await r.json();if(!j.ligado){$('t-q').hidden=$('t-d').hidden=true;$('t-a').hidden=$('t-g').hidden=false;return}if(!j.url){$('t-e').textContent='Este computador não está em um Wi-Fi ou rede. Conecte e tente de novo.';return}const c=qrcode(0,'M');c.addData(j.url);c.make();$('qr').innerHTML=c.createSvgTag({cellSize:4,margin:4,scalable:true});$('t-a').hidden=$('t-g').hidden=true;$('t-q').hidden=$('t-d').hidden=false}catch{$('t-e').textContent='Não consegui ligar o acesso pelo telefone. Tente de novo.'}};
+$('tel').onclick=()=>$('dtel').showModal();$('t-c').onclick=()=>$('dtel').close();$('t-g').onclick=()=>pcel('');$('t-d').onclick=()=>pcel('?desligar=1');
+for(const k of['ord','marca','cat','loja','pri'])$(k).onchange=e=>{V[k]=e.target.value;draw()};$('q').oninput=e=>{V.q=e.target.value;draw()};
+$('info').onclick=e=>{if(e.target.id==='lf'){V.q=V.marca=V.cat=V.loja=V.pri='';$('q').value='';draw()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;draw()}});
+// estado entre versões
+const IDS=[...F,'preco','qtd','cat','pri','est'];
+window.claude?.hot?.snapshot?.(()=>({V:{...V},form:$('d').open?{x:edit,v:IDS.map(i=>$('i-'+i).value)}:null}));
+function start(d){if(d?.V){Object.assign(V,d.V);$('q').value=V.q}if(d?.form){open(d.form.x);IDS.forEach((i,n)=>$('i-'+i).value=d.form.v[n])}draw()}
+if(window.claude?.hot?.ready)claude.hot.ready(start);else start({});
+db=Casa.db;as=true;loaded=true;
+db.collection('itens').onSnapshot(s=>{L=s.docs.map(d=>({...d.data(),id:d.id}));draw()});
+const T={ok:'Tudo salvo no seu Google Drive.',salvando:'Salvando no Google Drive...',offline:'Sem internet. O que você mudar fica neste aparelho e vai para o Drive quando você entrar de novo com internet.',entrar:'Entre para juntar esta lista com a do seu Google Drive.',erro:'Não consegui falar com o Google Drive. Suas mudanças estão guardadas neste aparelho.'};
+const pinta=()=>{const e=Casa.estado()||'entrar';$('ce').textContent=T[e];$('fx').textContent=T[e];$('faixa').hidden=!(['entrar','offline','erro'].includes(e)&&Casa.temLista());$('fe').textContent=e==='erro'?'Tentar de novo':'Entrar com Google';$('fe').hidden=e==='offline';$('c-e').hidden=Casa.logado();$('conta').textContent=Casa.logado()?'Conta conectada':'Conta'};
+Casa.ouve(()=>{pinta();if(!L.length)draw()});
+const entra=async()=>{if(Casa.logado())return Casa.sincroniza();if(!CLIENT_ID)return toast('Falta terminar a configuração com o Google.');try{await Casa.entra(CLIENT_ID);if($('dc').open)$('dc').close();draw()}catch(e){toast(e.message)}};
+$('fe').onclick=$('c-e').onclick=entra;$('g').addEventListener('click',e=>{if(e.target.id==='ini')entra()});
+$('conta').onclick=()=>{$('cm').textContent='';sair=0;$('c-s').textContent='Sair e apagar deste aparelho';pinta();$('dc').showModal()};$('c-f').onclick=()=>$('dc').close();
+let sair=0;$('c-s').onclick=()=>{if(!sair++){$('c-s').textContent='Toque de novo para confirmar';$('cm').textContent=Casa.estado()==='ok'?'A lista continua no seu Drive.':'Atenção: há mudanças que ainda não foram para o Drive e serão perdidas.';return}Casa.sai();$('dc').close();draw()};
+$('c-i').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),n=Casa.importa(o.itens||o);$('cm').textContent=n?`${n} ${n===1?'item entrou':'itens entraram'} na lista.`:'Esses itens já estavam na lista.'}catch(x){console.error(x);$('cm').textContent='Esse arquivo não é uma lista da Casa Nova.'}};
+setInterval(()=>{if(!document.hidden&&Casa.logado())Casa.sincroniza()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Casa.logado())Casa.sincroniza()});addEventListener('online',()=>Casa.sincroniza());addEventListener('offline',()=>Casa.sincroniza());
+Casa.sincroniza();pinta();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+}
+</script></body></html>
