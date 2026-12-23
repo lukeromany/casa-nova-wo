@@ -159,7 +159,7 @@ $('qf').onchange=e=>{const f=e.target.files[0];if(f&&sel)photo(sel,f);e.target.v
 $('i-foto').onchange=e=>{if(e.target.files[0])setBlob(e.target.files[0])};
 // editar
 const F=['item','marca','modelo','loja','link','obs'];
-const num=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:+s};
+const num=s=>{s=String(s).trim();if(/^-/.test(s))return NaN;s=s.replace(/[^\d.,]/g,'');if(/^\d{1,3}(,\d{3})+\.\d{1,2}$/.test(s))s=s.replace(/,/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:+s};
 $('i-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('i-pri').innerHTML=PRI.map(c=>`<option>${c}</option>`).join('');
 function abreItem(x){edit=x||null;$('dt').textContent=x?'Editar item':'Adicionar item';F.forEach(k=>$('i-'+k).value=x?.[k]||'');$('i-preco').value=x?(+x.preco).toFixed(2).replace('.',','):'';$('i-qtd').value=x?.qtd||1;$('i-cat').value=x?.categoria||V.cat||CATS[2];$('i-pri').value=x?.prioridade||PRI[0];$('i-est').value=x?.estado||(V.tab==='opcao'?'opcao':'lista');$('i-foto').value='';$('err').hidden=true;setBlob(null);$('d').showModal()}
 const err=m=>{$('err').textContent=m;$('err').hidden=false};
