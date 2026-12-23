@@ -29,9 +29,9 @@ const Planilha = (() => {
     const R = itens.map(i => ({ ...i, fase: fase(i), q: Math.max(1, +i.qtd || 1), p: +i.preco || 0 })).filter(i => comOpcoes || i.fase !== 'Outra opção');
     const n = R.length + 1, fim = Math.max(n, 2), links = [], rel = [];
     let a = lin(1, ['Situação', 'Categoria', 'Item', 'Marca', 'Modelo', 'Loja', 'Quantidade', 'Preço', 'Total', 'Anúncio', 'Observação'], [1, 1, 1, 1, 1, 1, 10, 11, 11, 1, 1], 24);
-    R.forEach((i, k) => { const l = k + 2, u = /^https:\/\//.test(i.link || '');
+    R.forEach((i, k) => { const l = k + 2, u = endereco(i.link);
       a += lin(l, [i.fase, i.categoria, i.item, i.marca, i.modelo, i.loja, i.q, i.p, { f: `G${l}*H${l}`, v: c2(i.q * i.p) }, u ? 'Ver anúncio' : '', i.obs], [2, 2, 3, 2, 2, 2, 6, 4, 4, 5, 2]);
-      if (u) { rel.push(`<Relationship Id="rId${rel.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${x(encodeURI(decodeURI2(i.link)))}" TargetMode="External"/>`); links.push(`<hyperlink ref="J${l}" r:id="rId${rel.length}"/>`); } });
+      if (u) { rel.push(`<Relationship Id="rId${rel.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${x(u)}" TargetMode="External"/>`); links.push(`<hyperlink ref="J${l}" r:id="rId${rel.length}"/>`); } });
     const lista = `${cab}<worksheet ${ns}><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${larg([16, 22, 32, 15, 44, 16, 12, 14, 14, 14, 70])}<sheetData>${a}</sheetData><autoFilter ref="A1:K${n}"/>${links.length ? `<hyperlinks>${links.join('')}</hyperlinks>` : ''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>`;
     const soma = (c, f) => c2(R.filter(i => (!c || i.categoria === c) && f.includes(i.fase)).reduce((t, i) => t + i.q * i.p, 0));
     const cats = [...CATS, ...new Set(R.map(i => i.categoria).filter(c => c && !CATS.includes(c)))], ini = 5, ult = ini + cats.length - 1;
@@ -51,7 +51,7 @@ const Planilha = (() => {
       ['xl/styles.xml', est], ['xl/worksheets/sheet1.xml', resumo], ['xl/worksheets/sheet2.xml', lista],
       ...(rel.length ? [['xl/worksheets/_rels/sheet2.xml.rels', `${cab}<Relationships xmlns="${R0}">${rel.join('')}</Relationships>`]] : [])]);
   }
-  const decodeURI2 = u => { try { return decodeURI(u); } catch { return u; } };
+  const endereco = l => { try { const u = new URL(l); return u.protocol === 'https:' && u.href.length < 2000 ? u.href : ''; } catch { return ''; } };
   function baixa(blob, nome) { const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
   return { monta, baixa };
 })();
